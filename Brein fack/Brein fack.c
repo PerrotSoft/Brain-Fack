@@ -4,10 +4,10 @@
 
 
 void inpopr(char* code,int mem_size, int loop_num) {
-	if (!code) return;
 	char* mem = calloc(mem_size,1);
-	char** loops = malloc(loop_num*sizeof(char*));
-	uint32_t ptr = 0;
+	char** loops = malloc(sizeof(char*));\
+	if (!code||!mem||!loops) return;
+	uint32_t ptr = 0,;
 	uint32_t loop_id = 0;
 	uint32_t l = 0;
 	unsigned char inp = 1;
@@ -29,6 +29,7 @@ void inpopr(char* code,int mem_size, int loop_num) {
 			else if (*code == '[') {
 				if (!mem[ptr]) inp = 0;
 				else {
+					realloc(loops, (loop_id + 1) * sizeof(char*));
 					loops[loop_id++] = code;
 				}
 			}
