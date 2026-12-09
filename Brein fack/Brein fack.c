@@ -10,8 +10,14 @@ void inpopr(char* code,int mem_size) {
 			else { ptr--; }
 		}
 		if (code == '>') {
-			if (ptr + 1 +> mem_size) { ptr = mem_size; }
+			if (ptr + 1 >= mem_size) { ptr = mem_size - 1; }
 			else { ptr++; }
+		}
+		if (code == '+') {
+			mem[ptr]++;
+		}
+		if (code == '-') {
+			mem[ptr]--;
 		}
 		code++;
 	}
