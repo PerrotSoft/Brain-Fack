@@ -1,4 +1,6 @@
 ﻿#include <stdio.h>
+#define _CRT_SECURE_NO_WARNINGS
+
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
@@ -86,6 +88,63 @@ void interpret(char* code, bbf_t b) {
 		++code;
 	}
 }
+char* compiler(char* code, uint32_t mem_size) {
+	char* code_text = malloc(1);
+	uint32_t code_size=0;
+	while (*code)
+	{
+		if (*code == '>') {
+			code_size += 8;
+			code_text = realloc(code_text, code_size);
+			sprintf(code_text, "%s%s", code_text, "prt++;\n");
+		}
+		if (*code == '<') {
+			code_size += 8;
+			code_text = realloc(code_text, code_size);
+			sprintf(code_text, "%s%s", code_text, "prt--;\n");
+		}
+		if (*code == '+') {
+			code_size += 13;
+			code_text = realloc(code_text, code_size);
+			sprintf(code_text, "%s%s", code_text, "mem[prt]++;\n");
+		}
+		if (*code == '-') {
+			code_size += 13;
+			code_text = realloc(code_text, code_size);
+			sprintf(code_text, "%s%s", code_text, "mem[prt]--;\n");
+		}
+		if (*code == '.') {
+			code_size += 20;
+			code_text = realloc(code_text, code_size);
+			sprintf(code_text, "%s%s", code_text, "putchar(mem[prt]);\n");
+		}
+		if (*code == ',') {
+			code_size += 23;
+			code_text = realloc(code_text, code_size);
+			sprintf(code_text, "%s%s", code_text, "mem[ptr] = getchar();\n");
+		}
+		if (*code == '[') {
+			code_size += 18;
+			code_text = realloc(code_text, code_size);
+			sprintf(code_text, "%s%s", code_text, "while(mem[ptr]) {\n");
+		}
+		if (*code == ']') {
+			code_size += 2;
+			code_text = realloc(code_text, code_size);
+			sprintf(code_text, "%s%s", code_text, "}\n");
+		}
+		code++;
+	}
+	char* ct = malloc(150+code_size);
+	sprintf(ct, "#include <stdio.h>\
+#include <stdint.h>\
+#include <stdlib.h>\n\
+void main(){\
+	uint32_t prt = 0;\
+	char* mem = malloc(%d);\n%s\
+	free(mem);\
+}", mem_size,code_text);
+}
 
 void run(char* code, uint32_t mem_size) {
 	bbf_t g = init(mem_size);
@@ -96,5 +155,7 @@ void run(char* code, uint32_t mem_size) {
 int main(void) {
 	char code[] = "+[+++++++++++[>+++++++++++<-]>----.[-]<+++++++++++[>++++++++++<-]>+++++.[-]<++++++++++[>++++++++++<-]>+.[-]<+++++++++++[>++++++++++<-]>++++.[-]<++++++++[>++++++++<-]>.[-]<++++++++++[>++++++++++<-]>--.[-]<++++++++++[>++++++++++<-]>++.[-]<++++++++[>+++++++<-]>++.[-]<+++++++++++[>+++++++++++<-]>+++++.[-]<++++++[>++++++<-]>.[-]<++++[>++++++++<-]>.[-]<,----------[++++++++++,----------]++++++++++[>++++++++++<-]>--.[-]<++++++++++[>++++++++++<-]>---.[-]<+++++++++++[>++++++++++<-]>+++++.[-]<++++++++++[>++++++++++<-]>++++.[-]<++++++++[>+++++++<-]>++.[-]<++++[>++++++++<-]>.[-]<++++++++++[>++++++++++<-]>-.[-]<+++++++++++[>++++++++++<-]>+.[-]<+++++++++++[>++++++++++<-]>-.[-]<+++++++++++[>++++++++++<-]>-.[-]<++++++++++[>++++++++++<-]>---.[-]<+++++++++++[>++++++++++<-]>.[-]<++++++++++[>++++++++++<-]>.[-]<++++[>++++++++<-]>.[-]<+++++++++++[>++++++++++<-]>.[-]<+++++++++++[>++++++++++<-]>+.[-]<+++++++++++[>++++++++++<-]>++++++.[-]<++++[>++++++++<-]>.[-]<++++++++++[>++++++++++<-]>++.[-]<+++++++++++[>++++++++++<-]>+.[-]<+++++++++++[>+++++++++++<-]>----.[-]<+++++++++++[>++++++++++<-]>.[-]<++++++++++[>++++++++++<-]>.[-]<++++++++++.[-]+]";
 	run(code, 1);
+	printf(compiler(code, 39));
+
 	return 0;
 }
