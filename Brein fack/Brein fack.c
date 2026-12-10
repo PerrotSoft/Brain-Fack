@@ -3,17 +3,17 @@
 #include <stdlib.h>
 #include <string.h>
 
-void inpopr(char* code,int mem_size) {
-	char* mem = calloc(mem_size,1);
+void inpopr(char* code, int mem_size) {
+	char* mem = calloc(mem_size, 1);
 	char** loops = malloc(sizeof(char*));
 	if (!code || !mem || !loops)
 	{
 		free(mem);
-		free(loops); 
+		free(loops);
 		return;
 	}
 	uint32_t ptr = 0;
-	uint32_t loop_id = 0,loo_num = 0;
+	uint32_t loop_id = 0, loo_num = 0;
 	unsigned char inp = 1;
 
 	while (*code) {
@@ -24,7 +24,7 @@ void inpopr(char* code,int mem_size) {
 				else ptr--;
 			}
 			else if (*code == '>') {
-				if (ptr+1 >= mem_size) {  
+				if (ptr + 1 >= mem_size) {
 					char* tmp = realloc(mem, ptr + 2);
 					if (!tmp) break;
 					memset(tmp + mem_size, 0, ptr + 2 - mem_size);
