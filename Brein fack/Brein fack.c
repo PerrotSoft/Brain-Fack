@@ -1,16 +1,21 @@
 ﻿#include <stdio.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include <string.h>
 
-
-void inpopr(char* code,int mem_size, int loop_num) {
+void inpopr(char* code,int mem_size) {
 	char* mem = calloc(mem_size,1);
-	char** loops = malloc(sizeof(char*));\
-	if (!code||!mem||!loops) return;
-	uint32_t ptr = 0,;
-	uint32_t loop_id = 0;
-	uint32_t l = 0;
+	char** loops = malloc(sizeof(char*));
+	if (!code || !mem || !loops)
+	{
+		free(mem);
+		free(loops); 
+		return;
+	}
+	uint32_t ptr = 0;
+	uint32_t loop_id = 0,loo_num = 0;
 	unsigned char inp = 1;
+
 	while (*code) {
 		if (inp)
 		{
@@ -19,8 +24,14 @@ void inpopr(char* code,int mem_size, int loop_num) {
 				else ptr--;
 			}
 			else if (*code == '>') {
-				if (ptr + 1 >= mem_size) { ptr = mem_size - 1; }
-				else { ptr++; }
+				if (ptr+1 >= mem_size) {  
+					char* tmp = realloc(mem, ptr + 2);
+					if (!tmp) break;
+					memset(tmp + mem_size, 0, ptr + 2 - mem_size);
+					mem_size = ptr + 2;
+					mem = tmp;
+				}
+				ptr++;
 			}
 			else if (*code == '+') mem[ptr]++;
 			else if (*code == '-') mem[ptr]--;
@@ -38,14 +49,15 @@ void inpopr(char* code,int mem_size, int loop_num) {
 				else loop_id--;
 			}
 		}
-		else if (*code == '[')l++;
-		else if (*code == ']')if (!l) inp = 1; else l--;
+		else if (*code == '[') loo_num++;
+		else if (*code == ']') if (!loo_num) inp = 1; else loo_num--;
 		++code;
 	}
 	free(mem);
+	free(loops);
 }
 void main() {
 	int g = 6;
 	char code[] = "++++++++[>++++[>++>+++>+++>+<<<<-]>+>+>->>+[<]<-]>>.>---.+++++++..+++.>>.<-.<.+++.------.--------.>>+.>++.";
-	inpopr(&code, 90,5);
+	inpopr(&code, 1);
 }

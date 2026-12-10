@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Brein fack/Brein fack.vcxproj" />
+  <Project Path="Brein fack/Brein fack.vcxproj" Id="ba1b7c53-ae33-472b-a8b5-eea5065cfec5" />
 </Solution>
